@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bgNares" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="50%" stop-color="#111526"/>
+      <stop offset="100%" stop-color="#1a122e"/>
+    </linearGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="btnNares" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="16" fill="url(#bgNares)"/>
+  <!-- Browser Window -->
+  <rect x="30" y="24" width="580" height="352" rx="12" fill="#0b1020" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="30" y="24" width="580" height="36" rx="12" fill="#11182c"/>
+  <rect x="30" y="48" width="580" height="12" fill="#11182c"/>
+  <circle cx="50" cy="42" r="4.5" fill="#ef4444" fill-opacity="0.8"/>
+  <circle cx="65" cy="42" r="4.5" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="80" cy="42" r="4.5" fill="#22c55e" fill-opacity="0.8"/>
+  <rect x="210" y="33" width="220" height="18" rx="9" fill="#080c18" stroke="#1e293b"/>
+  <text x="320" y="45" fill="#94a3b8" font-family="monospace" font-size="8.5" text-anchor="middle">nares-perfume.vercel.app</text>
+  <!-- Store Navbar -->
+  <text x="56" y="88" fill="#f8fafc" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="2">NARES</text>
+  <text x="240" y="87" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Collections</text>
+  <text x="312" y="87" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Signature</text>
+  <text x="376" y="87" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Notes</text>
+  <rect x="526" y="75" width="60" height="20" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="556" y="88" fill="#e2e8f0" font-family="sans-serif" font-size="8" text-anchor="middle">Shop Now</text>
+  <!-- Hero Left -->
+  <text x="56" y="138" fill="#818cf8" font-family="sans-serif" font-size="8.5" font-weight="600" letter-spacing="2">SIGNATURE EAU DE PARFUM</text>
+  <text x="56" y="168" fill="#f8fafc" font-family="Georgia, serif" font-size="26" font-weight="700">Nares Perfume</text>
+  <text x="56" y="194" fill="#94a3b8" font-family="sans-serif" font-size="9.5">Timeless artisanal fragrances crafted</text>
+  <text x="56" y="209" fill="#94a3b8" font-family="sans-serif" font-size="9.5">for lasting elegance &amp; modern identity.</text>
+  <rect x="56" y="228" width="118" height="30" rx="8" fill="url(#btnNares)"/>
+  <text x="115" y="247" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="600" text-anchor="middle">Explore Collection</text>
+  <!-- Mini Product Cards Bottom Left -->
+  <rect x="56" y="282" width="136" height="72" rx="10" fill="#111a30" stroke="#1e293b"/>
+  <text x="70" y="304" fill="#f1f5f9" font-family="sans-serif" font-size="9.5" font-weight="600">Midnight Oud</text>
+  <text x="70" y="320" fill="#64748b" font-family="sans-serif" font-size="8">Woody • Amber • 50ml</text>
+  <text x="70" y="340" fill="#60a5fa" font-family="sans-serif" font-size="9" font-weight="700">Rp 289.000</text>
+
+  <rect x="204" y="282" width="136" height="72" rx="10" fill="#111a30" stroke="#1e293b"/>
+  <text x="218" y="304" fill="#f1f5f9" font-family="sans-serif" font-size="9.5" font-weight="600">Velvet Bergamot</text>
+  <text x="218" y="320" fill="#64748b" font-family="sans-serif" font-size="8">Citrus • Floral • 50ml</text>
+  <text x="218" y="340" fill="#c084fc" font-family="sans-serif" font-size="9" font-weight="700">Rp 265.000</text>
+  <!-- Stylized Perfume Bottle Right -->
+  <circle cx="476" cy="230" r="96" fill="#6366f1" fill-opacity="0.1"/>
+  <rect x="448" y="132" width="56" height="24" rx="4" fill="#1e293b" stroke="#64748b"/>
+  <rect x="462" y="156" width="28" height="14" fill="#334155"/>
+  <rect x="416" y="170" width="120" height="164" rx="18" fill="url(#bottleGrad)" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="436" y="218" width="80" height="68" rx="6" fill="#0b1020" fill-opacity="0.88" stroke="#475569"/>
+  <text x="476" y="246" fill="#f8fafc" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="1.5" text-anchor="middle">NARES</text>
+  <text x="476" y="264" fill="#94a3b8" font-family="sans-serif" font-size="7" letter-spacing="1" text-anchor="middle">EAU DE PARFUM</text>
+</svg>
