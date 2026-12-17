@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X, Terminal, Search } from 'lucide-react';
 import { profile } from '../data/profile';
 
-export default function Navbar() {
+export default function Navbar({ onOpenPalette }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -69,9 +69,22 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <button
+            type="button"
+            className="cmd-trigger"
+            onClick={onOpenPalette}
+            aria-label="Open command palette (Ctrl+K)"
+            title="Quick Command Palette (Ctrl+K)"
+          >
+            <Search size={14} />
+            <span className="cmd-trigger__text">Search</span>
+            <kbd className="cmd-trigger__kbd">Ctrl K</kbd>
+          </button>
+
           <a href="#contact" className="btn btn--sm btn--primary navbar__cta">
             Let&apos;s Talk
           </a>
+
           <button
             type="button"
             className="navbar__toggle"
@@ -101,6 +114,17 @@ export default function Navbar() {
               </a>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenPalette?.();
+            }}
+            className="btn btn--secondary mobile-menu__cta"
+          >
+            <Search size={16} />
+            Quick Command Palette
+          </button>
           <a
             href="#contact"
             onClick={handleLinkClick}

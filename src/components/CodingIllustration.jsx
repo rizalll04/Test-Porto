@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Server, Layers, CheckCircle2, Cpu } from 'lucide-react';
+import { Server, Layers, CheckCircle2, Cpu, Play, RotateCcw } from 'lucide-react';
 
 const codeTabs = {
   backend: {
@@ -151,9 +151,28 @@ const codeTabs = {
   },
 };
 
+const simulatedResponse = `{
+  "status": 200,
+  "service": "longrich-room-api",
+  "latency": "36ms",
+  "data": [
+    { "room": "Boardroom A", "capacity": 12, "status": "AVAILABLE" },
+    { "room": "Orion Lab",   "capacity": 8,  "status": "AVAILABLE" }
+  ]
+}`;
+
 export default function CodingIllustration() {
   const [activeTab, setActiveTab] = useState('backend');
+  const [apiState, setApiState] = useState('idle'); // idle | loading | done
   const current = codeTabs[activeTab];
+
+  const handleRunApi = () => {
+    setActiveTab('terminal');
+    setApiState('loading');
+    setTimeout(() => {
+      setApiState('done');
+    }, 520);
+  };
 
   return (
     <div className="code-visual" aria-label="Interactive full stack code illustration">
@@ -166,7 +185,9 @@ export default function CodingIllustration() {
         </span>
         <div>
           <span className="code-float__label">REST API</span>
-          <span className="code-float__meta">200 OK • 42ms</span>
+          <span className="code-float__meta">
+            {apiState === 'loading' ? 'Fetching...' : '200 OK • 36ms'}
+          </span>
         </div>
       </div>
 
@@ -198,34 +219,77 @@ export default function CodingIllustration() {
             >
               useRoomSchedule.js
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'terminal'}
+              className={`code-tab ${activeTab === 'terminal' ? 'code-tab--active' : ''}`}
+              onClick={() => setActiveTab('terminal')}
+            >
+              API Output
+            </button>
           </div>
         </div>
 
         <div className="code-window__body" role="tabpanel">
-          {current.lines.map((line, index) => (
-            <div key={index} className="code-line">
-              <span className="code-line__number">{index + 1}</span>
-              <span className="code-line__content">
-                {line.tokens.length === 0 ? (
-                  '\u00A0'
-                ) : (
-                  line.tokens.map((token, tIdx) => (
-                    <span key={tIdx} className={`token--${token.type}`}>
-                      {token.text}
-                    </span>
-                  ))
-                )}
-              </span>
+          {activeTab === 'terminal' ? (
+            <div className="code-terminal">
+              <div className="code-terminal__cmd">
+                <span className="token--string">$</span> curl -s GET /api/v1/rooms/available
+              </div>
+              {apiState === 'idle' && (
+                <div className="code-terminal__idle">
+                  Click <strong>Run API</strong> below to test the simulated Spring Boot endpoint.
+                </div>
+              )}
+              {apiState === 'loading' && (
+                <div className="code-terminal__loading">
+                  Connecting to Spring Boot service...
+                </div>
+              )}
+              {apiState === 'done' && (
+                <pre className="code-terminal__json">{simulatedResponse}</pre>
+              )}
             </div>
-          ))}
+          ) : (
+            current.lines.map((line, index) => (
+              <div key={index} className="code-line">
+                <span className="code-line__number">{index + 1}</span>
+                <span className="code-line__content">
+                  {line.tokens.length === 0 ? (
+                    '\u00A0'
+                  ) : (
+                    line.tokens.map((token, tIdx) => (
+                      <span key={tIdx} className={`token--${token.type}`}>
+                        {token.text}
+                      </span>
+                    ))
+                  )}
+                </span>
+              </div>
+            ))
+          )}
         </div>
 
         <div className="code-window__footer">
           <span className="code-status">
             <CheckCircle2 size={14} />
-            Build Passing
+            {apiState === 'loading' ? 'Running...' : 'Build Passing'}
           </span>
-          <span className="code-meta">{current.lang} • UTF-8</span>
+
+          <div className="code-window__footer-right">
+            <span className="code-meta">
+              {activeTab === 'terminal' ? 'JSON • Live Sim' : `${current.lang} • UTF-8`}
+            </span>
+            <button
+              type="button"
+              className="code-run-btn"
+              onClick={handleRunApi}
+            >
+              {apiState === 'done' ? <RotateCcw size={12} /> : <Play size={12} />}
+              {apiState === 'done' ? 'Re-run' : 'Run API'}
+            </button>
+          </div>
         </div>
       </div>
 
